@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Latest Songs</title>
+  <style>
+    body {
+      background:#0f172a;
+      color:white;
+      font-family:Arial;
+      margin:0;
+      padding:20px;
+    }
+    h1 { text-align:center; }
+    .songs {
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:20px;
+    }
+    .card {
+      background:#1e293b;
+      padding:15px;
+      border-radius:12px;
+    }
+    img {
+      width:100%;
+      border-radius:10px;
+    }
+    audio { width:100%; margin-top:10px; }
+  </style>
+</head>
+
+<body>
+
+<h1>🎵 Latest Songs</h1>
+
+<div class="songs" id="songs"></div>
+
+<script>
+fetch('songs.json')
+.then(res=>res.json())
+.then(data=>{
+  let html='';
+  data.forEach(song=>{
+    html+=`
+      <div class="card">
+        <img src="${song.cover}">
+        <h3>${song.title}</h3>
+        <p>${song.artist}</p>
+        <audio controls>
+          <source src="${song.audio}">
+        </audio>
+      </div>`;
+  });
+  document.getElementById('songs').innerHTML=html;
+});
+</script>
+
+</body>
+</html>
